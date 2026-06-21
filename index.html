@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>대학생 할일 관리</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">📚 대학 할일</div>
+    <div class="filter-btns">
+      <button class="filter-btn active" data-cat="전체">전체</button>
+      <button class="filter-btn" data-cat="과제">과제</button>
+      <button class="filter-btn" data-cat="수업">수업</button>
+      <button class="filter-btn" data-cat="시험">시험</button>
+      <button class="filter-btn" data-cat="기타">기타</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Add Form -->
+  <section class="form-section">
+    <h2 class="section-title">할일 추가</h2>
+    <div class="form-grid">
+      <div class="form-field full">
+        <label for="titleInput">제목 *</label>
+        <input type="text" id="titleInput" placeholder="예: 자료구조 과제 3번 제출" maxlength="60">
+      </div>
+      <div class="form-field">
+        <label for="catSelect">카테고리</label>
+        <select id="catSelect">
+          <option value="과제">📝 과제</option>
+          <option value="수업">🎓 수업</option>
+          <option value="시험">📖 시험</option>
+          <option value="기타">📌 기타</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label for="prioritySelect">우선순위</label>
+        <select id="prioritySelect">
+          <option value="높음">🔴 높음</option>
+          <option value="보통" selected>🟡 보통</option>
+          <option value="낮음">🟢 낮음</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label for="dateInput">마감 날짜</label>
+        <input type="date" id="dateInput">
+      </div>
+      <div class="form-field">
+        <label for="timeInput">마감 시간</label>
+        <input type="time" id="timeInput" value="23:59">
+      </div>
+    </div>
+    <div class="error-msg" id="errorMsg"></div>
+    <button class="btn-add" id="addBtn">+ 추가하기</button>
+  </section>
+
+  <!-- Stats Bar -->
+  <div class="stats-bar">
+    <span id="statTotal">전체 0개</span>
+    <span id="statUrgent"></span>
+    <button class="btn-clear-done" id="clearDoneBtn">완료 항목 지우기</button>
+  </div>
+
+  <!-- Todo List -->
+  <section class="list-section">
+    <div id="todoList"></div>
+    <div class="empty-state" id="emptyState">
+      <div class="empty-icon">🎉</div>
+      <p>할일이 없어요! 여유를 즐기세요.</p>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
